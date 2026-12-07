@@ -178,6 +178,24 @@ export const academyModules: AcademyModule[] = [
         updated: "Oct 2026",
         videoUrl: "https://www.youtube.com/watch?v=WmLahRknPuU",
       },
+      {
+        slug: "select-special-packages-cruise-bookings",
+        title: "How to select special packages for cruise bookings",
+        description:
+          "Find and select the special packages available for a sailing in cruisestack.ai, and match them to your customer's travel preferences.",
+        duration: "3:11",
+        updated: "Oct 2026",
+        videoUrl: "https://www.youtube.com/watch?v=M8dIgBsWX2s",
+      },
+      {
+        slug: "deck-cabin-location-available-inventory",
+        title: "How to find the right deck, cabin location & available inventory",
+        description:
+          "Read ship deck plans, compare cabin locations and check which cabins are still available, so you can recommend the right option for each client.",
+        duration: "2:28",
+        updated: "Oct 2026",
+        videoUrl: "https://www.youtube.com/watch?v=G9vrGgQhv44",
+      },
     ],
   },
   {
