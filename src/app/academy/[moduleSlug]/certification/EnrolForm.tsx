@@ -1,7 +1,6 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import styles from "../../academy.module.css";
 import { ArrowRight } from "../../icons";
 import {
@@ -42,7 +41,6 @@ const roles = [
 ];
 
 export default function EnrolForm({ moduleSlug }: { moduleSlug: string }) {
-  const router = useRouter();
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const fullNameField = useRef<HTMLInputElement>(null);
@@ -99,9 +97,10 @@ export default function EnrolForm({ moduleSlug }: { moduleSlug: string }) {
       }
 
       saveAcademyViewerProfile(result.viewer);
-      router.push(
-        `/academy/${moduleSlug}?certification=success#certification`,
-      );
+      if (!result.checkoutUrl) {
+        throw new Error("Unable to start payment");
+      }
+      window.location.assign(result.checkoutUrl);
     } catch (submitError) {
       setError(
         submitError instanceof Error

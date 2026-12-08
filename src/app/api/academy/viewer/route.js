@@ -2,10 +2,12 @@ import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import Stripe from "stripe";
 import pool from "@/lib/db_mysql";
 import { getAppOrigin } from "@/lib/appUrl";
 
 const ACADEMY_EMAIL_DIR = path.join(process.cwd(), "src", "emails", "academy");
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
 const ACADEMY_EMAIL_IMAGES = [
   { filename: "cruise-academy-logo.png", cid: "academy-logo@cruisestack" },
@@ -73,6 +75,9 @@ async function ensureAcademyViewerTable(connection) {
       role VARCHAR(150) DEFAULT NULL,
       certification_module_slug VARCHAR(150) DEFAULT NULL,
       certification_enrolled_at TIMESTAMP NULL DEFAULT NULL,
+      certification_checkout_session_id VARCHAR(255) DEFAULT NULL,
+      certification_payment_status VARCHAR(30) DEFAULT NULL,
+      certification_email_sent_at TIMESTAMP NULL DEFAULT NULL,
       created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
       updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
       PRIMARY KEY (id),
@@ -87,7 +92,10 @@ async function ensureAcademyViewerTable(connection) {
       ADD COLUMN IF NOT EXISTS country VARCHAR(100) DEFAULT NULL,
       ADD COLUMN IF NOT EXISTS role VARCHAR(150) DEFAULT NULL,
       ADD COLUMN IF NOT EXISTS certification_module_slug VARCHAR(150) DEFAULT NULL,
-      ADD COLUMN IF NOT EXISTS certification_enrolled_at TIMESTAMP NULL DEFAULT NULL
+      ADD COLUMN IF NOT EXISTS certification_enrolled_at TIMESTAMP NULL DEFAULT NULL,
+      ADD COLUMN IF NOT EXISTS certification_checkout_session_id VARCHAR(255) DEFAULT NULL,
+      ADD COLUMN IF NOT EXISTS certification_payment_status VARCHAR(30) DEFAULT NULL,
+      ADD COLUMN IF NOT EXISTS certification_email_sent_at TIMESTAMP NULL DEFAULT NULL
   `);
 }
 
@@ -173,9 +181,53 @@ export async function POST(request) {
         isCertification ? country : null,
         isCertification ? role : null,
         isCertification ? moduleSlug : null,
-        isCertification ? new Date() : null,
+        null,
       ],
     );
+
+    if (isCertification) {
+      const appOrigin = getAppOrigin(request);
+      const checkoutSession = await stripe.checkout.sessions.create({
+        mode: "payment",
+        customer_email: email,
+        line_items: [
+          {
+            price_data: {
+              currency: "usd",
+              unit_amount: 9900,
+              product_data: {
+                name: "cruisestack.ai Academy Certification",
+                description: `Certification enrolment: ${moduleSlug}`,
+              },
+            },
+            quantity: 1,
+          },
+        ],
+        metadata: {
+          purpose: "academy_certification",
+          academy_email: email,
+          module_slug: moduleSlug,
+        },
+        success_url: `${appOrigin}/academy/${encodeURIComponent(moduleSlug)}?certification=checkout&session_id={CHECKOUT_SESSION_ID}#certification`,
+        cancel_url: `${appOrigin}/academy/${encodeURIComponent(moduleSlug)}/certification?payment=cancelled`,
+      });
+
+      await connection.query(
+        `UPDATE academy_video_viewers
+         SET certification_checkout_session_id = ?,
+             certification_payment_status = 'pending',
+             certification_enrolled_at = NULL,
+             certification_email_sent_at = NULL
+         WHERE email = ?`,
+        [checkoutSession.id, email],
+      );
+
+      return NextResponse.json({
+        status: "success",
+        viewer: { name, email, mobile },
+        checkoutUrl: checkoutSession.url,
+      });
+    }
 
     const transporter = nodemailer.createTransport({
       host: process.env.AWS_SES_HOST,

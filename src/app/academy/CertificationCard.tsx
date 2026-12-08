@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import styles from "./academy.module.css";
 import { ArrowRight } from "./icons";
 import certificateImg from "../../assets/certificate.svg";
@@ -17,7 +18,60 @@ type Props = {
 };
 
 export default function CertificationCard({ moduleTitle, examUrl }: Props) {
-  const success = useSearchParams()?.get("certification") === "success";
+  const params = useSearchParams();
+  const checkout = params?.get("certification") === "checkout";
+  const sessionId = params?.get("session_id");
+  const [success, setSuccess] = useState(
+    params?.get("certification") === "success",
+  );
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!checkout || !sessionId) return;
+    fetch("/api/academy/certification/complete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sessionId }),
+    })
+      .then(async (response) => {
+        const result = await response.json();
+        if (!response.ok || result.status !== "success") {
+          throw new Error(result.message || "Unable to confirm payment");
+        }
+        setSuccess(true);
+        window.history.replaceState(
+          null,
+          "",
+          `${window.location.pathname}?certification=success#certification`,
+        );
+      })
+      .catch((reason) =>
+        setError(reason instanceof Error ? reason.message : "Unable to confirm payment"),
+      );
+  }, [checkout, sessionId]);
+
+  if (error) {
+    return (
+      <section id="certification" className={styles.cert} aria-live="polite">
+        <div className={styles.certBody}>
+          <h2 className={styles.certTitle}>We could not confirm your payment</h2>
+          <p>{error} Please refresh this page or contact support.</p>
+        </div>
+      </section>
+    );
+  }
+
+  if (checkout && !success) {
+    return (
+      <section id="certification" className={styles.cert} aria-live="polite">
+        <div className={styles.certBody}>
+          <h2 className={styles.certTitle}>Confirming your payment…</h2>
+          <p>Please keep this page open while we confirm your enrolment.</p>
+        </div>
+      </section>
+    );
+  }
+
   if (!success) return null;
 
   return (
