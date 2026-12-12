@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import '../style.css'; 
 import signImg from "../../assets/Company.webp";
@@ -32,7 +32,7 @@ const initialForm: FormState = {
   planType: "Beginner",
 };
 
-export default function CompanySignupPage() {
+function CompanySignupPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -169,5 +169,13 @@ export default function CompanySignupPage() {
        {/* ───── FOOTER ───── */}
     <Footer/>
     </main>
+  );
+}
+
+export default function CompanySignupPage() {
+  return (
+    <Suspense fallback={null}>
+      <CompanySignupPageContent />
+    </Suspense>
   );
 }
