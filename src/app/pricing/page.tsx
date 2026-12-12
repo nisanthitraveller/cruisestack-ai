@@ -390,9 +390,10 @@ function PricingContent() {
       const data = await response.json();
 
       if (response.status === 401) {
-        const next = companySlug
-          ? `/pricing?company=${encodeURIComponent(companySlug)}`
-          : "/pricing";
+        const nextParams = new URLSearchParams();
+        if (companySlug) nextParams.set("company", companySlug);
+        nextParams.set("plan", planName);
+        const next = `/pricing?${nextParams.toString()}`;
         router.push(`/signup?next=${encodeURIComponent(next)}`);
         return;
       }

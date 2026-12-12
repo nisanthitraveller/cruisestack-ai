@@ -2,7 +2,7 @@ import crypto from "crypto";
 import bcrypt from "bcryptjs";
 import pool from "../../lib/db_mysql";
 
-const plans = new Set(["Beginner", "Professional", "Enterprise"]);
+const plans = new Set(["Beginner", "Professional", "Enterprise", "Enterprise Plus"]);
 
 const MASTER_PREFIX = "cruisestack_";
 

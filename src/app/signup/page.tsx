@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import '../style.css'; 
 import signImg from "../../assets/Company.webp";
 import Image from 'next/image';
@@ -17,7 +17,7 @@ type FormState = {
   supportEmail: string;
   adminPassword: string;
   currency: string;
-  planType: "Beginner" | "Professional" | "Enterprise";
+  planType: "Beginner" | "Professional" | "Enterprise" | "Enterprise Plus";
 };
 
 const initialForm: FormState = {
@@ -34,6 +34,7 @@ const initialForm: FormState = {
 
 export default function CompanySignupPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
 
   const [form, setForm] = useState<FormState>(initialForm);
   const [loading, setLoading] = useState(false);
@@ -49,12 +50,20 @@ export default function CompanySignupPage() {
     setError("");
 
     try {
+      const next = searchParams?.get("next");
+      const selectedPlan = next
+        ? new URL(next, window.location.origin).searchParams.get("plan")
+        : null;
+      const validPlans = ["Beginner", "Professional", "Enterprise", "Enterprise Plus"];
+      const planType = validPlans.includes(selectedPlan || "")
+        ? selectedPlan
+        : form.planType;
       const response = await fetch("/api/company-signup", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, planType }),
       });
 
       const data = await response.json();
@@ -78,7 +87,9 @@ export default function CompanySignupPage() {
         throw new Error("Company created, but automatic sign-in failed. Please sign in to continue.");
       }
 
-      router.push(`/pricing?company=${data.company.slug}`);
+      const pricingParams = new URLSearchParams({ company: data.company.slug });
+      if (selectedPlan) pricingParams.set("plan", selectedPlan);
+      router.push(`/pricing?${pricingParams.toString()}`);
     } catch (submitError) {
       setError(
         submitError instanceof Error
