@@ -87,8 +87,26 @@ function CompanySignupPageContent() {
         throw new Error("Company created, but automatic sign-in failed. Please sign in to continue.");
       }
 
+      if (selectedPlan) {
+        const checkoutResponse = await fetch("/api/stripe/create-checkout-session", {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ planName: selectedPlan }),
+        });
+        const checkoutData = await checkoutResponse.json();
+
+        if (checkoutResponse.ok && checkoutData.url) {
+          window.location.assign(checkoutData.url);
+          return;
+        }
+
+        throw new Error(
+          checkoutData.message || "Company created, but checkout could not be started.",
+        );
+      }
+
       const pricingParams = new URLSearchParams({ company: data.company.slug });
-      if (selectedPlan) pricingParams.set("plan", selectedPlan);
       router.push(`/pricing?${pricingParams.toString()}`);
     } catch (submitError) {
       setError(
