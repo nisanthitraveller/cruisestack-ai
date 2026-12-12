@@ -139,6 +139,41 @@ const planTemplates = [
 
     }
   },
+  {
+    name: "Enterprise Plus",
+    colorClass: "enterprise-plus",
+    displayName: "Enterprise Plus",
+    features: {
+      "Best agency commissions": "Yes",
+      "Online-direct payments": "Yes",
+      "Cabin blocking": "Yes",
+      "PDF quotations": "Yes",
+      "Leads CRM dashboard": "Yes",
+      "Ops support": "Yes",
+      "Backend ops system": "Yes",
+      "Iframe integration": "Yes",
+      "B2C integration": "Yes",
+      "B2B integration": "Yes",
+      "User login integration": "Yes",
+      "Payment gateway integration": "Yes",
+      "Brand theme customisation": "Yes",
+      "API integration": "Yes",
+      "Sales support": "Yes",
+      "Marketing support": "Yes",
+      "Cruise line & GSA/PSA connects": "Yes",
+      "AI bot (on web and WhatsApp)": "Yes",
+      "AI chatbot": "Yes",
+      "AI voicebot": "Yes",
+      "Midoffice integration": "Yes",
+      "CRM integration": "Yes",
+      "Cruise Analytics": "Yes",
+      "Price tracking": "Yes",
+      "Sub-agent B2C booking flow": "Yes",
+    },
+    pricingdetails: {
+      "Monthly fee": "$Contact us",
+    },
+  },
 ];
 
 type AgentSummary = {
