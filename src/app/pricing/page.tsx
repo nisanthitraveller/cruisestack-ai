@@ -337,8 +337,12 @@ function PricingContent() {
   const [billingMetric, setBillingMetric] = useState("none");
 
   const plans = databasePlans.map((databasePlan) => {
+    const normalizedPlanName = databasePlan.plan_name
+      .toLowerCase()
+      .replace(/^cruisestack\s+/, "")
+      .trim();
     const template = planTemplates.find(
-      (item) => item.displayName.toLowerCase() === databasePlan.plan_name.toLowerCase(),
+      (item) => item.displayName.toLowerCase() === normalizedPlanName,
     ) as ((typeof planTemplates)[number] & { recommended?: string }) | undefined;
     const bookingFee = Number(databasePlan.booking_fee || 0);
     const tripSummaryFee = Number(databasePlan.trip_summary_fee || 0);
