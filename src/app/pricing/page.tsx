@@ -11,170 +11,89 @@ import Link from "next/link";
 import Footer from "@/components/Footer/footer";
 import Header from "@/components/Header/header";
 
-const planTemplates = [
-
-  {
-    name: "beginner",
-    displayName: "Beginner", // UI only
-    colorClass: "beginner",
-    // Test buy button: buy_btn_1TXFH0EmqvBXj5NHjnLGxB8B
-    buyButtonId: "buy_btn_1Tc2w8EmqvBXj5NHLYhkv3Sd",
-    stripePriceId: "price_1TXERSEmqvBXj5NHd0ImLbQk",
-    features: {
-      "Best agency commissions": "Yes",
-      "Online-direct payments": "Yes",
-      "Cabin blocking": "Yes",
-      "PDF quotations": "Yes",
-      "Leads CRM dashboard": "Yes",
-      "Ops support": "Yes",
-      "Backend ops system": "Yes",
-      "Iframe integration": "Yes",
-      "B2C integration": "Yes",
-      "B2B integration": "yes",
-      "User login integration": "yes",
-      "Payment gateway integration": "yes",
-      "Brand theme customisation": "yes",
-      "API integration": "yes",
-      "Sales support": "yes",
-      "Marketing support": "yes",
-      "Cruise line & GSA/PSA connects": "yes",
-      "AI bot (on web and WhatsApp)": "yes",
-      "AI chatbot": "yes",
-      "AI voicebot": "yes",
-      //"One-time integration: $1000": "Yes",
-      //"Monthly fee: $499": "Yes",
-      "400 trip summaries/month": "No",
-      "20 bookings/month": "No",
-      //"$0.04/API scan fees": "Yes",
-    },
-    pricingdetails: {
-      "Monthly fee": "$499/month",
-      "$0.25/trip summary": "$0.25/trip summary",
-    }
-  },
-
-  {
-    recommended: "Recommended",
-    name: "Professional",
-    displayName: "Professional",
-    colorClass: "professional",
-    
-    buyButtonId: "buy_btn_1UCusoEmqvBXj5NH6cTbvCaT",
-    stripePriceId: "price_1UCumLEmqvBXj5NHRkep8iTI",
-
-    features: {
-      "Best agency commissions": "Yes",
-      "Online-direct payments": "Yes",
-      "Cabin blocking": "Yes",
-      "PDF quotations": "Yes",
-      "Leads CRM dashboard": "Yes",
-      "Ops support": "Yes",
-      "Backend ops system": "Yes",
-      "Iframe integration": "Yes",
-      "B2C integration": "Yes",
-      "B2B integration": "Yes",
-      "User login integration": "Yes",
-      "Payment gateway integration": "Yes",
-      "Brand theme customisation": "Yes",
-      "API integration": "yes",
-      "Sales support": "yes",
-      "Marketing support": "yes",
-      "Cruise line & GSA/PSA connects": "yes",
-      "AI bot (on web and WhatsApp)": " Yes",
-       "AI chatbot": "yes",
-      "AI voicebot": "yes",
-     
-    
-
-      "2000 trip summaries/month": "No",
-       "100 bookings/month": "No",
-     
-    },
-     pricingdetails: {
-
-      "Monthly fee": "$599/month",
-
-      "$7/booking": "$7/booking",
-    }
-  },
-  {
-    name: "Enterprise",
-    colorClass: "enterprise",
-    displayName: "Enterprise",
-    buyButtonId: "buy_btn_1Tc2z7EmqvBXj5NHUQVP4Rwx",
-    stripePriceId: "price_1Tbw1IEmqvBXj5NHwrWRNdGo",
-
-    features: {
-      "Best agency commissions": "Yes",
-      "Online-direct payments": "Yes",
-      "Cabin blocking": "Yes",
-      "PDF quotations": "Yes",
-      "Leads CRM dashboard": "Yes",
-      "Ops support": "Yes",
-      "Backend ops system": "Yes",
-      "Iframe integration": "Yes",
-      "B2C integration": "Yes",
-      "B2B integration": "Yes",
-      "User login integration": "Yes",
-      "Payment gateway integration": "Yes",
-      "Brand theme customisation": "Yes",
-      "API integration": "Yes",
-      "Sales support": "Yes",
-      "Marketing support": "Yes",
-      "Cruise line & GSA/PSA connects": "Yes",
-      "AI bot (on web and WhatsApp)": "Yes",
-       "AI chatbot": "yes",
-      "AI voicebot": "yes",
-      
-
-      "5000 trip summaries/month": "No",
-      "250 bookings/month": "No",
-     
-    },
-     pricingdetails: {
-
-      "Monthly fee": "$999/month",
-       "$4/booking": "$4/booking",
-
-
-    }
-  },
-  {
-    name: "Enterprise Plus",
-    colorClass: "enterprise-plus",
-    displayName: "Enterprise Plus",
-    features: {
-      "Best agency commissions": "Yes",
-      "Online-direct payments": "Yes",
-      "Cabin blocking": "Yes",
-      "PDF quotations": "Yes",
-      "Leads CRM dashboard": "Yes",
-      "Ops support": "Yes",
-      "Backend ops system": "Yes",
-      "Iframe integration": "Yes",
-      "B2C integration": "Yes",
-      "B2B integration": "Yes",
-      "User login integration": "Yes",
-      "Payment gateway integration": "Yes",
-      "Brand theme customisation": "Yes",
-      "API integration": "Yes",
-      "Sales support": "Yes",
-      "Marketing support": "Yes",
-      "Cruise line & GSA/PSA connects": "Yes",
-      "AI bot (on web and WhatsApp)": "Yes",
-      "AI chatbot": "Yes",
-      "AI voicebot": "Yes",
-      "Midoffice integration": "Yes",
-      "CRM integration": "Yes",
-      "Cruise Analytics": "Yes",
-      "Price tracking": "Yes",
-      "Sub-agent B2C booking flow": "Yes",
-    },
-    pricingdetails: {
-      "Monthly fee": "$Contact us",
-    },
-  },
+// Plans, features and prices from the pricing sheet (hard-coded for now).
+// `checkoutPlanName` must match an active plan_name in the database for checkout to work;
+// Individual has none yet: it's a placeholder until the dev creates the plan in Stripe.
+const pricingFeatures = [
+  "Best agency commissions",
+  "Online-direct payments",
+  "Cabin blocking",
+  "PDF quotations",
+  "Leads CRM dashboard",
+  "Ops support",
+  "Backend ops system",
+  "Sales support",
+  "Cruise line & GSA/PSA connects",
+  "Iframe integration",
+  "B2C integration",
+  "Payment gateway integration",
+  "Brand theme customisation",
+  "Marketing support",
+  "AI bot (on web and WhatsApp)",
+  "AI chatbot",
+  "AI voicebot",
+  "B2B integration",
+  "User login integration",
+  "API integration",
+  "Midoffice integration",
+  "CRM integration",
+  "Cruise Analytics",
+  "Price tracking",
+  "Sub-agent B2C booking flow",
+  "Dedicated agency IDs",
 ];
+
+type PricingPlan = {
+  name: string;
+  price: string; // monthly price
+  priceNote?: string; // small usage fee shown under the price
+  checkoutPlanName?: string;
+  recommended?: boolean;
+  excludedFeatures?: string[]; // shown as not included (struck through in the sheet)
+};
+
+// Features each tier adds, so a plan excludes everything from a later tier.
+const enterprisePlusOnly = [
+  "Cruise Analytics",
+  "Price tracking",
+  "Sub-agent B2C booking flow",
+  "Dedicated agency IDs",
+];
+const enterpriseUp = ["Midoffice integration", "CRM integration", ...enterprisePlusOnly];
+const professionalUp = ["API integration", ...enterpriseUp];
+const beginnerUp = ["B2B integration", "User login integration", ...professionalUp];
+const individualExcluded = [
+  "Iframe integration",
+  "B2C integration",
+  "Payment gateway integration",
+  "Brand theme customisation",
+  "Marketing support",
+  "AI bot (on web and WhatsApp)",
+  "AI chatbot",
+  "AI voicebot",
+  ...beginnerUp,
+];
+
+const pricingPlans: PricingPlan[] = [
+  { name: "Individual", price: "$99", excludedFeatures: individualExcluded },
+  { name: "Beginner", price: "$499", priceNote: "$0.25/trip summary", checkoutPlanName: "Beginner", excludedFeatures: beginnerUp },
+  {
+    name: "Professional",
+    price: "$799",
+    priceNote: "$7/booking",
+    checkoutPlanName: "Professional",
+    recommended: true,
+    excludedFeatures: professionalUp,
+  },
+  { name: "Enterprise", price: "$1,299", priceNote: "$4/booking", checkoutPlanName: "Enterprise", excludedFeatures: enterprisePlusOnly },
+  { name: "Enterprise +", price: "$3,960", checkoutPlanName: "CruiseStack Enterprise Plus" },
+];
+
+const CheckIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="m5 12.5 4.5 4.5L19 7.5" />
+  </svg>
+);
 
 type AgentSummary = {
   companySlug?: string | null;
@@ -204,25 +123,6 @@ type CompanySubscriptionStatus = {
   planName?: string | null;
   stripeStatus?: string | null;
 };
-
-type DatabasePlan = {
-  api_scan_fee: number | string | null;
-  booking_fee: number | string | null;
-  id: number;
-  monthly_booking_limit: number | null;
-  monthly_fee: number | string | null;
-  plan_name: string;
-  stripe_payment_link_url: string | null;
-  stripe_price_id: string | null;
-  trip_summary_fee: number | string | null;
-};
-
-function money(value: number | string | null) {
-  return new Intl.NumberFormat("en-US", {
-    maximumFractionDigits: 2,
-    minimumFractionDigits: 0,
-  }).format(Number(value || 0));
-}
 
 function PricingNavActions() {
   const [agent, setAgent] = useState<AgentSummary | null>(null);
@@ -333,47 +233,6 @@ function PricingContent() {
   const [contactMobile, setContactMobile] = useState("");
   const [checkoutPlan, setCheckoutPlan] = useState<string | null>(null);
   const [checkoutError, setCheckoutError] = useState("");
-  const [databasePlans, setDatabasePlans] = useState<DatabasePlan[]>([]);
-  const [billingMetric, setBillingMetric] = useState("none");
-
-  const plans = databasePlans.map((databasePlan) => {
-    const normalizedPlanName = databasePlan.plan_name
-      .toLowerCase()
-      .replace(/^cruisestack\s+/, "")
-      .trim();
-    const template = planTemplates.find(
-      (item) => item.displayName.toLowerCase() === normalizedPlanName,
-    ) as ((typeof planTemplates)[number] & { recommended?: string }) | undefined;
-    const bookingFee = Number(databasePlan.booking_fee || 0);
-    const tripSummaryFee = Number(databasePlan.trip_summary_fee || 0);
-    const pricingdetails: Record<string, string> = {
-      "Monthly fee": `$${money(databasePlan.monthly_fee)}/month`,
-    };
-
-    if (bookingFee > 0 && tripSummaryFee > 0) {
-      if (billingMetric === "trip_summary_count") {
-        pricingdetails["Trip summary fee"] = `$${money(tripSummaryFee)}/trip summary`;
-      } else {
-        pricingdetails["Booking fee"] = `$${money(bookingFee)}/booking`;
-      }
-    } else if (bookingFee > 0) {
-      pricingdetails["Booking fee"] = `$${money(bookingFee)}/booking`;
-    } else if (tripSummaryFee > 0) {
-      pricingdetails["Trip summary fee"] = `$${money(tripSummaryFee)}/trip summary`;
-    }
-
-    return {
-      ...(template || {
-        colorClass: "professional",
-        features: {},
-      }),
-      displayName: databasePlan.plan_name,
-      name: databasePlan.plan_name,
-      pricingdetails,
-      recommended: template?.recommended,
-      stripePriceId: databasePlan.stripe_price_id,
-    };
-  });
 
   async function startCheckout(planName: string) {
     setCheckoutPlan(planName);
@@ -430,17 +289,6 @@ function PricingContent() {
   const hidePlanSelection = Boolean(
     companySlug && (checkingSubscription || hasExistingSubscription),
   );
-  const boldFeatures = new Set([
-    "B2B integration",
-    "User login integration",
-    "Payment gateway integration",
-    "Brand theme customisation",
-    "API integration",
-    "Sales support",
-    "Marketing support",
-    "Cruise line & GSA/PSA connects",
-    "AI bot (on web and WhatsApp)",
-  ]);
 
   useEffect(() => {
     let active = true;
@@ -482,28 +330,6 @@ function PricingContent() {
     };
   }, [companySlug]);
 
-  useEffect(() => {
-    let active = true;
-    const query = companySlug ? `?company=${encodeURIComponent(companySlug)}` : "";
-
-    fetch(`/api/public/subscription-plans${query}`, { cache: "no-store" })
-      .then(async (response) => {
-        if (!response.ok) throw new Error("Unable to load plans");
-        return response.json();
-      })
-      .then((data) => {
-        if (!active) return;
-        setDatabasePlans(Array.isArray(data?.plans) ? data.plans : []);
-        setBillingMetric(String(data?.billingMetric || "none"));
-      })
-      .catch(() => {
-        if (active) setDatabasePlans([]);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, [companySlug]);
 
   return (
      <main className="cruise-page-body">
@@ -525,7 +351,7 @@ function PricingContent() {
       </nav>
 
       <div className="pricing-page">
-        <section className="pricing-hero" style={{marginBottom:85}}>
+        <section className="pricing-hero" style={{marginBottom:24}}>
 
           <h1>Simple, transparent & scalable pricing</h1>
           <p>Pay as your business grows.</p>
@@ -709,96 +535,110 @@ function PricingContent() {
 </div> */}
 
         <section
-          className="pricing-grid structural-four-columns"
+          className="pricing-compare"
           style={hidePlanSelection ? { display: "none" } : undefined}
         >
-
-
-          {plans.map((plan) => (
-            <article className="pricing-card" key={plan.name} style={{position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'between' }}>
-            {plan.recommended && <div className="recommended-badge">{plan.recommended}</div>} 
-              <div className="pricing-card-header-wrapper">
-
-                <div className={`pricing-card-header ${plan.colorClass}`} style={{ padding: '1rem', fontWeight: 'bold', textAlign: 'center', fontSize: '1.1rem' }}>
-                  {plan.displayName}
-                </div>
-
-                {/* Features List */}
-                <div className="features-list" style={{ margin: '2rem 0' }}>
-                  {Object.entries(plan.features).map(([feature, available]) => (
-                    <div
-                      key={feature}
-                      className={`feature-item ${available === "No" ? "disabled" : ""}`}
-                      style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem', opacity: available === "No" ? 0.35 : 1 }}
+          <div className="pricing-compare-scroll">
+            <table className="pricing-compare-table">
+              <thead>
+                <tr>
+                  <th scope="col" className="pricing-compare-corner">
+                    <span className="sr-only">Features</span>
+                  </th>
+                  {pricingPlans.map((plan) => (
+                    <th
+                      key={plan.name}
+                      scope="col"
+                      className={plan.recommended ? "is-recommended" : undefined}
                     >
-                      <span className="feature-status" style={{ fontWeight: 'bold', color: available === "Yes" ? "#22c55e" : "#000" }}>
-                        {available === "Yes" ? "" : ""}
-                      </span>
-                      <span className="feature-name" style={{ fontSize: '1rem', display: available === "No" ? "none" : "block" }}>
-                        {boldFeatures.has(feature) ? <span>{feature}</span> : feature}
-                      </span>
-                    </div>
+                      {plan.recommended ? (
+                        <span className="pricing-compare-badge">Recommended</span>
+                      ) : null}
+                      <span className="pricing-compare-plan">{plan.name}</span>
+                    </th>
                   ))}
-                </div>
-              </div>
-
-              <div className="pricing_details">
-                {Object.entries(plan.pricingdetails).map(([detail, value]) => (
-                  <div key={detail} className="pricing-detail-item" style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-
-
-                    <span className="pricing-detail-value" style={{ fontSize: '0.85rem', color: '#555' }}>{value}</span>
-                  </div>
+                </tr>
+              </thead>
+              <tbody>
+                {pricingFeatures.map((feature) => (
+                  <tr key={feature}>
+                    <th scope="row">{feature}</th>
+                    {pricingPlans.map((plan) => {
+                      const included = !plan.excludedFeatures?.includes(feature);
+                      return (
+                        <td
+                          key={plan.name}
+                          className={plan.recommended ? "is-recommended" : undefined}
+                        >
+                          {included ? (
+                            <span className="pricing-compare-check">
+                              <CheckIcon />
+                              <span className="sr-only">Included</span>
+                            </span>
+                          ) : (
+                            <span className="pricing-compare-dash" aria-label="Not included">
+                              -
+                            </span>
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
                 ))}
-              </div>
 
-              <div style={{ marginTop: 'auto', paddingTop: '1rem', padding:'8px' }}>
+                <tr className="pricing-compare-price">
+                  <th scope="row">Price</th>
+                  {pricingPlans.map((plan) => (
+                    <td
+                      key={plan.name}
+                      className={plan.recommended ? "is-recommended" : undefined}
+                    >
+                      <span className="pricing-compare-amount">{plan.price}/month</span>
+                      {plan.priceNote ? (
+                        <span className="pricing-compare-note">{plan.priceNote}</span>
+                      ) : null}
+                    </td>
+                  ))}
+                </tr>
 
-                {paymentsHidden ? (
-                  <div className="pricing-plan-active-note">
-                    Current subscription is active
-                  </div>
-                ) : (
-                  <> <div className="stripe-button-wrapper">
+                <tr className="pricing-compare-actions">
+                  <th scope="row">
+                    <span className="sr-only">Choose a plan</span>
+                  </th>
+                  {pricingPlans.map((plan) => (
+                    <td
+                      key={plan.name}
+                      className={plan.recommended ? "is-recommended" : undefined}
+                    >
+                      {paymentsHidden ? (
+                        <div className="pricing-plan-active-note">
+                          Current subscription is active
+                        </div>
+                      ) : (
                         <button
                           type="button"
-                          className="btn-primary"
-                          style={{ width: "100%", justifyContent: "center", minHeight: "44px" }}
-                          disabled={checkoutPlan !== null || checkingSubscription}
-                          onClick={() => startCheckout(plan.name)}
+                          className={`pricing-compare-button${plan.recommended ? " is-primary" : ""}`}
+                          disabled={
+                            Boolean(plan.checkoutPlanName) &&
+                            (checkoutPlan !== null || checkingSubscription)
+                          }
+                          onClick={
+                            plan.checkoutPlanName
+                              ? () => startCheckout(plan.checkoutPlanName as string)
+                              : undefined // placeholder: no checkout yet
+                          }
                         >
-                          {/* {checkoutPlan === plan.name ? "Opening secure checkout..." : `Select`} */}
-                          {checkoutPlan === plan.name ? "Opening secure checkout..." : `Choose ${plan.displayName}`}
+                          {checkoutPlan && checkoutPlan === plan.checkoutPlanName
+                            ? "Opening secure checkout..."
+                            : "Select"}
                         </button>
-                      </div>
-                    {/*{plan.buyButtonId && plan.name !== "Enterprise" ? (
-                      ) : null}
-
-                      // ) : plan.name !== "Enterprise" ? (
-                    //   <Link
-                    //     href={`/signup?plan=${plan.name.toLowerCase()}${companySlug ? `&company=${companySlug}` : ''}`}
-                    //     className="btn-primary"
-                    //     style={{ display: 'block', textAlign: 'center', width: '100%', padding: '0.75rem 0', textDecoration: 'none' }}
-                    //   >
-                    //     Start 14 days trial
-                    //   </Link>
-                    // ) : null}
-                   
-                    {plan.name === "Enterprise" && (
-                      <button
-                        type="button"
-                        onClick={() => setContactModalOpen(true)}
-                        className="btn-primary"
-                        style={{ width: '87%',textAlign: 'center',justifyContent: 'center',fontWeight:'400', minHeight:'44px',marginBottom:'25px' }}
-                      >
-                        Get in touch with us
-                      </button>
-                    )} */}
-                  </>
-                )}
-              </div>
-            </article>
-          ))}
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         {!paymentsHidden ? (
