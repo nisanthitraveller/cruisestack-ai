@@ -47,31 +47,31 @@ type RunResult = {
 const bookingCustomers = [
   {
     rph: 1,
-    firstName: "FRIEDRICH",
-    lastName: "KULHAVY",
-    dateOfBirth: "18-Aug-1949",
-    age: 77,
+    firstName: "",
+    lastName: "",
+    dateOfBirth: "",
+    age: "",
     pastPaxNumber: "{{pastPaxNumber}}",
     address: {
-      country: { id: "US" },
-      state: { id: "IL" },
-      city: { name: "Chicago" },
+      country: { id: "" },
+      state: { id: "" },
+      city: { name: "" },
     },
     contactInfo: {
-      email: "john@domain.com",
-      phone1: { countryCode: "1", number: "416-555-4566" },
+      email: "",
+      phone1: { countryCode: "", number: "" },
     },
   },
   {
     rph: 2,
-    firstName: "Maria",
-    lastName: "Doe",
-    dateOfBirth: "01-Jan-1965",
-    age: 58,
-    address: { country: { id: "US" } },
+    firstName: "",
+    lastName: "",
+    dateOfBirth: "",
+    age: "",
+    address: { country: { id: "" } },
     contactInfo: {
-      email: "maria@domain.com",
-      phone1: { countryCode: "1", number: "416-555-4566" },
+      email: "",
+      phone1: { countryCode: "", number: "" },
     },
   },
 ];
@@ -79,19 +79,19 @@ const bookingCustomers = [
 const availabilityCustomers = [
   {
     rph: 1,
-    age: 53,
-    address: { country: { id: "US" } },
+    age: "",
+    address: { country: { id: "" } },
   },
-  { rph: 2, age: 58 },
+  { rph: 2, age: "" },
 ];
 
 const fareCodeCustomers = [
   {
     rph: 1,
-    age: 52,
-    address: { country: { id: "US" } },
+    age: "",
+    address: { country: { id: "" } },
   },
-  { rph: 2, age: 57 },
+  { rph: 2, age: "" },
 ];
 
 const pricingCustomers = bookingCustomers.map((customer) => ({
@@ -441,16 +441,16 @@ const STEPS: Step[] = [
 ];
 
 const INITIAL_CONTEXT: Context = {
-  cruiseLine: "Silversea",
-  cruiseLineId: "8115",
-  packageId: "1477685",
-  itineraryId: "437123",
-  departureDate: "16-May-2027",
-  trackingToken: "GMC-1773196-a4562s6s-51k3-4594-66whl",
-  fareCode: "S3_29",
-  categoryCode: "SV",
-  cabinNumber: "707",
-  pastPaxNumber: "8528073",
+  cruiseLine: "",
+  cruiseLineId: "",
+  packageId: "",
+  itineraryId: "",
+  departureDate: "",
+  trackingToken: "",
+  fareCode: "",
+  categoryCode: "",
+  cabinNumber: "",
+  pastPaxNumber: "",
   reservationId: "",
   cruiseReservationId: "",
   confirmationNumber: "",
@@ -458,7 +458,7 @@ const INITIAL_CONTEXT: Context = {
   supplierSessionId: "",
   supplierLastSyncOn: "",
   cardToken: "",
-  paymentAmount: "11800",
+  paymentAmount: "",
 };
 
 function resolveTemplate(template: unknown, context: Context): unknown {
