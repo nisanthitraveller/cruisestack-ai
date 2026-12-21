@@ -98,12 +98,12 @@ async function ensureWhitelabelSessionsTable(connection, tableName) {
       id bigint(20) NOT NULL AUTO_INCREMENT,
       token varchar(128) NOT NULL,
       agent_id bigint(20) NOT NULL,
-      expires_at datetime NOT NULL,
+      expires_at datetime DEFAULT NULL,
       created_at datetime DEFAULT current_timestamp(),
       PRIMARY KEY (id),
       UNIQUE KEY token (token),
       KEY token_2 (token),
-      KEY agent_id (agent_id)
+      UNIQUE KEY uq_whitelabel_agent (agent_id)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
     `,
   );

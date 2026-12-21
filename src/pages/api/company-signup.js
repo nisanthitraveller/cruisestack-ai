@@ -1,6 +1,6 @@
-import crypto from "crypto";
 import bcrypt from "bcryptjs";
 import pool from "../../lib/db_mysql";
+import { createAgentSessionRecord } from "../../lib/agentAuth";
 
 const plans = new Set(["Beginner", "Professional", "Enterprise", "Enterprise Plus"]);
 
@@ -38,14 +38,6 @@ function normalizeDomain(value) {
     .toLowerCase();
 }
 
-function generateWhitelabelToken() {
-  return crypto.randomBytes(32).toString("hex");
-}
-
-function createWhitelabelSessionExpiry() {
-  return new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
-}
-
 async function ensureWhitelabelSessionsTable(connection, tableName) {
   await connection.query(
     `
@@ -53,12 +45,12 @@ async function ensureWhitelabelSessionsTable(connection, tableName) {
       id bigint(20) NOT NULL AUTO_INCREMENT,
       token varchar(128) NOT NULL,
       agent_id bigint(20) NOT NULL,
-      expires_at datetime NOT NULL,
+      expires_at datetime DEFAULT NULL,
       created_at datetime DEFAULT current_timestamp(),
       PRIMARY KEY (id),
       UNIQUE KEY token (token),
       KEY token_2 (token),
-      KEY agent_id (agent_id)
+      UNIQUE KEY uq_whitelabel_agent (agent_id)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
     `,
   );
@@ -306,17 +298,7 @@ export default async function handler(req, res) {
 
     console.log("Default agent inserted into:", agentTable);
 
-    const whitelabelToken = generateWhitelabelToken();
-
-    await connection.query(
-      `
-        INSERT INTO \`${whitelabelSessionsTable}\`
-          (token, agent_id, expires_at)
-        VALUES
-          (?, ?, ?)
-        `,
-      [whitelabelToken, agentResult.insertId, createWhitelabelSessionExpiry()],
-    );
+    await createAgentSessionRecord(connection, { id: agentResult.insertId }, { slug });
 
     console.log(
       "Default whitelabel session inserted into:",

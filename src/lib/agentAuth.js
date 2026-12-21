@@ -60,10 +60,6 @@ function getCookieValue(source, name) {
     : null;
 }
 
-function createSessionExpiry() {
-  return new Date(Date.now() + SESSION_MAX_AGE_SECONDS * 1000);
-}
-
 function getWhitelabelSessionTable(companySlug) {
   return `${tableSafePrefix(companySlug)}_whitelabel_sessions`;
 }
@@ -103,23 +99,39 @@ async function passwordMatches(inputPassword, storedPassword) {
 }
 
 export async function createAgentSessionRecord(connection, agent, company) {
-  const token = crypto.randomBytes(32).toString("hex");
-  const expiresAt = createSessionExpiry();
   const sessionTable = getWhitelabelSessionTable(company.slug);
+  const [[existingSession]] = await connection.query(
+    `SELECT token FROM \`${sessionTable}\` WHERE agent_id = ? LIMIT 1`,
+    [agent.id],
+  );
+
+  if (existingSession) {
+    return {
+      token: existingSession.token,
+      cookieValue: encodeSessionCookie(company.slug, existingSession.token),
+    };
+  }
 
   await connection.query(
     `
     INSERT INTO \`${sessionTable}\`
-      (token, agent_id, expires_at)
+      (token, agent_id)
     VALUES
-      (?, ?, ?)
+      (?, ?)
+    ON DUPLICATE KEY UPDATE token = token
     `,
-    [token, agent.id, expiresAt]
+    [crypto.randomBytes(32).toString("hex"), agent.id]
   );
 
+  const [[session]] = await connection.query(
+    `SELECT token FROM \`${sessionTable}\` WHERE agent_id = ?`,
+    [agent.id],
+  );
+  if (!session) throw new Error("Agent token could not be retrieved");
+
   return {
-    token,
-    cookieValue: encodeSessionCookie(company.slug, token),
+    token: session.token,
+    cookieValue: encodeSessionCookie(company.slug, session.token),
   };
 }
 
@@ -149,11 +161,9 @@ export async function getAgentFromSession(source) {
       `
       SELECT
         token,
-        agent_id AS agentId,
-        expires_at AS expiresAt
+        agent_id AS agentId
       FROM \`${sessionTable}\`
       WHERE token = ?
-        AND expires_at > NOW()
       LIMIT 1
       `,
       [sessionCookie.token]
@@ -166,32 +176,7 @@ export async function getAgentFromSession(source) {
       companyId: company.id,
       companySlug: company.slug,
       agentId: sessions[0].agentId,
-      expiresAt: sessions[0].expiresAt,
     };
-  } finally {
-    connection.release();
-  }
-}
-
-export async function clearAgentSession(source) {
-  const sessionCookie = decodeSessionCookie(
-    getCookieValue(source, AGENT_SESSION_COOKIE)
-  );
-
-  if (!sessionCookie) return;
-
-  const connection = await pool.getConnection();
-
-  try {
-    const company = await findCompanyBySlug(connection, sessionCookie.companySlug);
-
-    if (!company) return;
-
-    const sessionTable = getWhitelabelSessionTable(company.slug);
-
-    await connection.query(`DELETE FROM \`${sessionTable}\` WHERE token = ?`, [
-      sessionCookie.token,
-    ]);
   } finally {
     connection.release();
   }
