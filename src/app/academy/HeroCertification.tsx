@@ -2,7 +2,7 @@ import Link from "next/link";
 import styles from "./academy.module.css";
 
 // Certification title and buttons shown under the hero subtitle on the Academy
-// landing page ("View program") and on every module page ("View chapters").
+// landing page and on every module page ("Start learning" goes to the modules or chapters).
 type Props = {
   href: string;
   secondaryHref: string;

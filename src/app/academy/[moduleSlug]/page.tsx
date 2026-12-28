@@ -70,7 +70,7 @@ export default async function ModulePage({ params }: Props) {
           <span className={styles.eyebrow}>Module {m.number}</span>
           <h1>{m.heading ?? m.title}</h1>
           <p>{m.intro ?? m.description}</p>
-          <HeroCertification href={certificationHref(m)} secondaryHref="#chapters" secondaryLabel="View chapters" />
+          <HeroCertification href={certificationHref(m)} secondaryHref="#chapters" secondaryLabel="Start learning" />
         </div>
       </section>
 

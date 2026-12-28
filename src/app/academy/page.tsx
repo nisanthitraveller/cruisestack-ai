@@ -42,7 +42,7 @@ export default function AcademyPage() {
             <p>
               A practical, module-based training program for travel agents and agencies. Learn how to sell cruises with confidence, grow your bookings, and get certified.
             </p>
-            <HeroCertification href={certificationHref(academyModules[0])} secondaryHref="#modules" secondaryLabel="View program" />
+            <HeroCertification href={certificationHref(academyModules[0])} secondaryHref="#modules" secondaryLabel="Start learning" />
           </div>
           <div className={styles.academyHeroCertificate}>
             <Image src={certificateImg} alt="Certified Cruise Expert Level 1 (CCE 1) sample certificate" priority sizes="(max-width: 780px) 92vw, 48vw" />
