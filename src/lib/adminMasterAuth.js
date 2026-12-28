@@ -10,6 +10,10 @@ const STATIC_ADMIN = {
   user_id: "admin@cruisestack.ai",
   type: "admin",
   status: 1,
+  permissions: [
+    "billing.view",
+    "billing.copy_payment_link",
+  ],
 };
 const STATIC_ADMIN_PASSWORD = "GMC@123";
 
@@ -117,4 +121,12 @@ export async function getAdminMasterFromSession(source) {
   }
 
   return { ...STATIC_ADMIN };
+}
+
+export function hasAdminMasterPermission(admin, permission) {
+  return Boolean(
+    admin &&
+      Array.isArray(admin.permissions) &&
+      admin.permissions.includes(String(permission || "")),
+  );
 }

@@ -100,6 +100,12 @@ async function deleteCompanyWorkspace(connection, company) {
   );
   await deleteIfTableExists(
     connection,
+    "stripe_invoice_link_audit",
+    "company_id",
+    company.id,
+  );
+  await deleteIfTableExists(
+    connection,
     "company_subscriptions",
     "company_id",
     company.id,

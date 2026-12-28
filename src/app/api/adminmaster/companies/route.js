@@ -506,6 +506,11 @@ async function permanentlyDeleteCompany(connection, company, confirmation) {
   );
   await deleteCompanyRowsIfTableExists(
     connection,
+    "stripe_invoice_link_audit",
+    company.id,
+  );
+  await deleteCompanyRowsIfTableExists(
+    connection,
     "company_subscriptions",
     company.id,
   );

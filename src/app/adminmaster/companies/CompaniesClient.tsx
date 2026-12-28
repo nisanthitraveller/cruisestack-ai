@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import SubscriptionPayments from "./SubscriptionPayments";
 
 export type CompanyRow = {
   billing_metric: string | null;
@@ -228,6 +229,7 @@ export default function CompaniesClient({ companies }: { companies: CompanyRow[]
     password: "",
     password_confirmation: "",
   });
+  const [billingCompany, setBillingCompany] = useState<CompanyRow | null>(null);
 
   useEffect(() => {
     return () => {
@@ -687,6 +689,14 @@ export default function CompaniesClient({ companies }: { companies: CompanyRow[]
                           Agents
                         </button>
                         <button
+                          className="adminmaster-button billing"
+                          disabled={isBusy}
+                          onClick={() => setBillingCompany(company)}
+                          type="button"
+                        >
+                          Billing
+                        </button>
+                        <button
                           aria-label={`Edit ${company.company_name}`}
                           className="companies-icon-button edit"
                           disabled={isBusy}
@@ -1025,6 +1035,13 @@ export default function CompaniesClient({ companies }: { companies: CompanyRow[]
             </form>
           </section>
         </div>
+      ) : null}
+
+      {billingCompany ? (
+        <SubscriptionPayments
+          company={billingCompany}
+          onClose={() => setBillingCompany(null)}
+        />
       ) : null}
 
       {agentCompany ? (

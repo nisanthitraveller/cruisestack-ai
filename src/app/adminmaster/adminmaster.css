@@ -734,6 +734,25 @@
 }
 
 @media (max-width: 700px) {
+  .companies-billing-modal {
+    width: 100%;
+  }
+
+  .billing-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .billing-filters {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .billing-filters input:not([type="checkbox"]),
+  .billing-filters select,
+  .billing-filters button {
+    width: 100%;
+  }
+
   .isolated-booking-form,
   .isolated-booking-grid {
     grid-template-columns: 1fr;
@@ -1414,6 +1433,10 @@
   background: #006cea;
 }
 
+.adminmaster-button.billing {
+  background: #0f766e;
+}
+
 .adminmaster-button:disabled {
   cursor: not-allowed;
   opacity: 0.65;
@@ -1573,6 +1596,156 @@
 
 .companies-agents-modal {
   width: min(1280px, calc(100vw - 48px));
+}
+
+.companies-billing-modal {
+  width: min(1500px, calc(100vw - 48px));
+}
+
+.adminmaster-success {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  color: #166534;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 16px 24px 0;
+  padding: 11px 13px;
+}
+
+.billing-summary-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 20px 24px;
+}
+
+.billing-summary-grid > div {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 13px;
+}
+
+.billing-summary-grid span,
+.billing-summary-grid small {
+  color: #64748b;
+  font-size: 11px;
+}
+
+.billing-summary-grid span {
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.billing-summary-grid strong {
+  color: #0f172a;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.billing-invoice-panel {
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+  margin-top: 0;
+}
+
+.billing-invoice-panel h3 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.billing-filters {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 14px 18px;
+}
+
+.billing-filters input:not([type="checkbox"]),
+.billing-filters select {
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: #0f172a;
+  font: inherit;
+  min-height: 38px;
+  padding: 8px 10px;
+}
+
+.billing-filters input:not([type="checkbox"]) {
+  min-width: 150px;
+}
+
+.billing-outstanding-filter {
+  align-items: center;
+  color: #334155;
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 700;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.billing-invoice-table {
+  min-width: 1320px;
+}
+
+.billing-status {
+  white-space: nowrap;
+}
+
+.billing-status.paid {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.billing-status.open,
+.billing-status.failed {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.billing-status.processing {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.billing-status.draft,
+.billing-status.void,
+.billing-status.uncollectible {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.billing-invoice-actions {
+  display: grid;
+  gap: 6px;
+  min-width: 150px;
+}
+
+.billing-invoice-actions button {
+  background: #fff;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  color: #1d4ed8;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 7px 9px;
+  text-align: left;
+}
+
+.billing-invoice-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
 }
 
 .companies-agents-table {

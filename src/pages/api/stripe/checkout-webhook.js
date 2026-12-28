@@ -956,6 +956,14 @@ export default async function handler(req, res) {
         break;
       }
 
+      case "invoice.paid": {
+        const invoice = event.data.object;
+
+        companyId = await upsertBillingHistory(connection, invoice, "Paid");
+
+        break;
+      }
+
       case "invoice.payment_failed": {
         const invoice = event.data.object;
         const failureMessage =
@@ -966,6 +974,75 @@ export default async function handler(req, res) {
           invoice,
           "Failed",
           failureMessage
+        );
+
+        break;
+      }
+
+      case "invoice.payment_processing": {
+        const invoice = event.data.object;
+
+        companyId = await upsertBillingHistory(
+          connection,
+          invoice,
+          "Processing",
+          "Payment is processing",
+        );
+
+        break;
+      }
+
+      case "invoice.payment_action_required": {
+        const invoice = event.data.object;
+        const failureMessage =
+          invoice.last_payment_error?.message || "Customer action is required";
+
+        companyId = await upsertBillingHistory(
+          connection,
+          invoice,
+          "Failed",
+          failureMessage,
+        );
+
+        break;
+      }
+
+      case "invoice.finalization_failed": {
+        const invoice = event.data.object;
+        const failureMessage =
+          invoice.last_finalization_error?.message || "Invoice finalization failed";
+
+        companyId = await upsertBillingHistory(
+          connection,
+          invoice,
+          "Failed",
+          failureMessage,
+        );
+
+        break;
+      }
+
+      case "invoice.marked_uncollectible": {
+        const invoice = event.data.object;
+
+        companyId = await upsertBillingHistory(
+          connection,
+          invoice,
+          "Uncollectible",
+          "Invoice marked uncollectible",
+        );
+
+        break;
+      }
+
+      case "invoice.voided": {
+        const invoice = event.data.object;
+
+        companyId = await upsertBillingHistory(
+          connection,
+          invoice,
+          "Void",
+          "Invoice voided",
         );
 
         break;
