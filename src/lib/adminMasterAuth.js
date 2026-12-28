@@ -13,6 +13,7 @@ const STATIC_ADMIN = {
   permissions: [
     "billing.view",
     "billing.copy_payment_link",
+    "api_usage.view",
   ],
 };
 const STATIC_ADMIN_PASSWORD = "GMC@123";

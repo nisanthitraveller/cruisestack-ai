@@ -2317,6 +2317,92 @@
   padding: 12px;
 }
 
+.api-usage-panel {
+  display: grid;
+  gap: 20px;
+}
+
+.api-usage-filters {
+  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.api-usage-filters input,
+.api-usage-filters select {
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font: inherit;
+  min-height: 42px;
+  padding: 8px 10px;
+}
+
+.api-usage-filters select {
+  min-width: 220px;
+}
+
+.api-usage-filters label {
+  color: #475569;
+  display: grid;
+  font-size: 12px;
+  font-weight: 800;
+  gap: 4px;
+}
+
+.api-usage-filters label input {
+  min-width: 145px;
+}
+
+.api-usage-layout {
+  display: grid;
+  gap: 20px;
+}
+
+.api-usage-companies-table td:first-child strong,
+.api-usage-companies-table td:first-child small {
+  display: block;
+}
+
+.api-usage-companies-table td:first-child small {
+  color: #64748b;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+.api-usage-companies-table tr.selected td {
+  background: #eff6ff;
+}
+
+.api-usage-detail {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  min-height: 160px;
+  padding: 16px;
+}
+
+.api-usage-detail .adminmaster-panel-header {
+  margin-bottom: 12px;
+}
+
+.api-usage-detail code {
+  color: #0f3c77;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.api-method {
+  background: #dbeafe;
+  border-radius: 5px;
+  color: #1d4ed8;
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 4px 6px;
+}
+
 @media (max-width: 920px) {
   .adminmaster-shell {
     grid-template-columns: 1fr;
@@ -2410,5 +2496,17 @@
 
   .email-config-footer-actions {
     flex-direction: column;
+  }
+
+  .api-usage-filters {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .api-usage-filters input,
+  .api-usage-filters select,
+  .api-usage-filters label,
+  .api-usage-filters label input {
+    width: 100%;
   }
 }

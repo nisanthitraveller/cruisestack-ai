@@ -188,6 +188,7 @@ export default async function AdminMasterCompaniesPage() {
             <Link href="/adminmaster/outstanding-payments">
               Outstanding payments
             </Link>
+            <Link href="/adminmaster/api-usage">API usage</Link>
             <Link href="/adminmaster/subscription-plans">Subscription plans</Link>
             <Link href="/adminmaster/billing-usage">Billing usage</Link>
             <Link href="/adminmaster/email-config">Email configuration</Link>
